@@ -289,7 +289,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pet-choice:nth-child(5) .pet-decor{top:6%;animation-delay:-2.2s}
 @keyframes accent-sway{0%,100%{transform:translateX(-2.5px) rotate(-7deg)}50%{transform:translateX(2.5px) rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){.pet-choice .pet-decor{animation:none}}
-.spell-row{display:flex;align-items:baseline;gap:8px;justify-content:space-between}.spell-row>span{overflow-wrap:anywhere;min-width:0}.spell-delete{flex:none;min-height:32px;padding:3px 8px;border:1px solid #e4a5c0;border-radius:9px;background:#fff1f7;color:#852b58;font:inherit;font-size:.78rem;cursor:pointer}.spell-delete:focus-visible{outline:2px solid #9250ad;outline-offset:2px}</style>
+.spell-row{display:flex;align-items:baseline;gap:8px;justify-content:space-between}.spell-row>span{overflow-wrap:anywhere;min-width:0}.spell-delete{flex:none;min-height:32px;padding:3px 8px;border:1px solid #e4a5c0;border-radius:9px;background:#fff1f7;color:#852b58;font:inherit;font-size:.78rem;cursor:pointer}.spell-delete:focus-visible{outline:2px solid #9250ad;outline-offset:2px}.library-head{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+.library-head>div{grid-column:1/-1}
+#libraryToggle,#addToggle{grid-row:1;min-width:0;width:100%;max-width:150px;padding:8px 4px;white-space:nowrap}
+#addToggle{font-size:.85rem;min-height:44px;border:1px solid #e4abc3;border-radius:20px;color:#813e61;background:radial-gradient(ellipse at center top,#efbfd3 0 52%,transparent 61%) top left/12px 5px repeat-x,radial-gradient(ellipse at center bottom,#efbfd3 0 52%,transparent 61%) bottom left/12px 5px repeat-x,linear-gradient(135deg,#fff5fa,#fbe0ee);box-shadow:0 3px 0 #f2d0df}
+#addToggle[aria-expanded=true]{color:#69294d}
+</style>
 </head>
 <body>
 <div class="sticker-sky" aria-hidden="true"><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 36 8 21C-1 9 15 1 24 13c9-12 25-4 16 8Z" fill="#f5a5cd" stroke="#a65387" stroke-width="2"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="m29 4 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffe08a" stroke="#a96d31" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 19C7 3 3 8 4 22s12 7 20 1c8 6 19 13 20-1S41 3 24 19Z" fill="#f7b0df" stroke="#a14c90" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#ffdc91" stroke="#a14c90" stroke-width="2"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="m29 4 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffe08a" stroke="#a96d31" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 36 8 21C-1 9 15 1 24 13c9-12 25-4 16 8Z" fill="#f5a5cd" stroke="#a65387" stroke-width="2"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 19C7 3 3 8 4 22s12 7 20 1c8 6 19 13 20-1S41 3 24 19Z" fill="#f7b0df" stroke="#a14c90" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#ffdc91" stroke="#a14c90" stroke-width="2"/></svg></div>
@@ -317,9 +322,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
   <aside class="gentle-note" aria-label="給自己的提醒"><span class="spark-ring" aria-hidden="true"><i style="--x:4%;--y:8%;--d:0ms">✦</i><i style="--x:14%;--y:0%;--d:130ms">✧</i><i style="--x:31%;--y:7%;--d:260ms">✦</i><i style="--x:70%;--y:5%;--d:390ms">✧</i><i style="--x:86%;--y:0%;--d:520ms">✦</i><i style="--x:96%;--y:17%;--d:650ms">✧</i><i style="--x:97%;--y:60%;--d:780ms">✦</i><i style="--x:68%;--y:96%;--d:910ms">✧</i><i style="--x:19%;--y:95%;--d:1040ms">✦</i><i style="--x:4%;--y:76%;--d:1170ms">✧</i></span><strong>不用很厲害，今天做一點點就好</strong><span class="note-copy">這裡不是比賽，想休息也可以 ♡</span><svg class="note-meteor" aria-hidden="true" viewBox="0 0 64 32"><defs><linearGradient id="note-tail"><stop stop-color="#b49aff" stop-opacity="0"/><stop offset=".23" stop-color="#a98af7"/><stop offset=".43" stop-color="#68c9f4"/><stop offset=".62" stop-color="#73dbc5"/><stop offset=".80" stop-color="#ffcd73"/><stop offset="1" stop-color="#f283b8"/></linearGradient></defs><path d="M2 4Q26 4 51 19M13 3Q33 4 53 16" stroke="url(#note-tail)" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M51 7l3.4 7 7.8 1.1-5.6 5.5 1.3 7.8-6.9-3.7-6.9 3.7 1.3-7.8-5.6-5.5 7.8-1.1Z" fill="#ffe49b" stroke="#b57b34" stroke-width="1.15" stroke-linejoin="round"/></svg></aside>
   <div class="library-frame"><section class="library" aria-label="我的咒語庫">
-    <div class="library-head"><div>我的咒語庫 <span class="count" id="count"></span></div><button type="button" id="libraryToggle" aria-controls="items" aria-expanded="false">✿ 打開咒語庫 ✿</button></div>
+    <div class="library-head"><div>我的咒語庫 <span class="count" id="count"></span></div><button type="button" id="libraryToggle" aria-controls="items" aria-expanded="false">✿ 打開咒語庫 ✿</button><button type="button" id="addToggle" aria-controls="form" aria-expanded="false">✿ 加入咒語庫 ✿</button></div>
     <div class="lib-body">
-      <form id="form">
+      <form id="form" hidden>
         <label for="newTask">加入一個十分鐘內的小任務</label>
         <div class="row"><input id="newTask" placeholder="例如：寫下一句想對自己說的話" required></div><label for="newCategory">選擇分類</label><div class="row"><select id="newCategory" required></select><button class="add">加入</button></div>
       </form>
@@ -532,6 +537,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   window.addEventListener('focus', refresh);
   window.addEventListener('storage', event => { if ([DAY, STAR, null].includes(event.key)) refresh(); });
   setInterval(() => { if (displayedDay !== today()) refresh(); }, 15000);
+  const addToggle = el('addToggle'), addForm = el('form');
+  addToggle.addEventListener('click', () => {
+    const open = addForm.hidden;
+    addForm.hidden = !open;
+    addToggle.setAttribute('aria-expanded', String(open));
+    addToggle.textContent = open ? '✿ 收起加入 ✿' : '✿ 加入咒語庫 ✿';
+  });
   const libraryToggle = el('libraryToggle');
   libraryToggle.addEventListener('click', () => {
     const list = el('items'), open = list.hidden;

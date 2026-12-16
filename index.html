@@ -235,11 +235,13 @@ background:radial-gradient(ellipse at 50% 0,#fff8d8,transparent 75%),linear-grad
 @media(prefers-reduced-motion:reduce){.spark-ring i,.note-meteor{animation:none}}
 .stars .comet > path:first-of-type{animation:collection-glow 3.2s ease-in-out infinite}
 @keyframes collection-glow{50%{filter:drop-shadow(0 0 7px #ffcc62) drop-shadow(0 0 3px #fff3be)}}
-.action[data-mode="claim"]:not(:disabled){
- background-image:linear-gradient(115deg,transparent 35%,#f2deff18 45%,#f2deff36 50%,#f2deff18 55%,transparent 65%);
- background-size:260% 100%;background-repeat:no-repeat;animation:claim-sheen 3.6s ease-in-out infinite}
-@keyframes claim-sheen{0%,10%{background-position:100% 0} 75%,100%{background-position:0 0}}
-@media(prefers-reduced-motion:reduce){.stars .comet > path:first-of-type,.action[data-mode="claim"]:not(:disabled){animation:none}}
+.action[data-sheen]:not(:disabled){
+ --sheen-soft:#f2dbff26;--sheen-bright:#f4dcff52;
+ background-image:linear-gradient(115deg,transparent 27%,var(--sheen-soft) 38%,var(--sheen-bright) 49%,var(--sheen-soft) 60%,transparent 73%);
+ background-size:260% 100%;background-repeat:no-repeat;animation:claim-sheen 2.8s linear infinite}
+.action[data-sheen="replay"]{--sheen-soft:#ffd0e72b;--sheen-bright:#ffdbef56}
+@keyframes claim-sheen{from{background-position:100% 0} to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.stars .comet > path:first-of-type,.action[data-sheen]:not(:disabled){animation:none}}
 </style>
 </head>
 <body>
@@ -353,6 +355,8 @@ background:radial-gradient(ellipse at 50% 0,#fff8d8,transparent 75%),linear-grad
     el('task').textContent = active ? active.task : items.length ? '今天會抽到什麼小魔法呢？' : '盲盒是空的，先到咒語庫加一個任務吧！';
     el('hint').textContent = done ? '星星已收下！想玩就再抽一個。' : active ? '做完再按下面的按鈕，收下這回合的星星。' : '想玩就抽，每個任務最多 10 分鐘。';
     button.dataset.mode = active && !done ? 'claim' : 'draw';
+    if (done || active) button.dataset.sheen = done ? 'replay' : 'claim';
+    else delete button.dataset.sheen;
     button.disabled = Boolean((!active || done) && !items.length);
     button.textContent = done ? '✦ 再抽一個魔法任務' : active ? '完成任務・收下 1 顆星' : '✦ 召喚魔法任務';
     redraw.hidden = !active || done || new Set(items).size < 2;

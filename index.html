@@ -279,6 +279,16 @@ header .pet-help{font-size:.78rem;line-height:1.4;margin:5px auto 0;color:#75467
 .pet-choice:nth-child(4) .pet-decor{left:auto;right:8%;top:auto;bottom:3%}
 .panel-decals:after,.library-decals:after{content:"✧";position:absolute;right:1%;bottom:14%;color:#bc89c1;font-size:17px;text-shadow:0 1px 0 #fff}
 .library-decals:after{bottom:auto;top:16%;right:2%;color:#ad95ce}
+
+body{isolation:isolate;background:linear-gradient(155deg,#d9f1ff 0%,#e9dfff 25%,#ffdfef 50%,#fbd5d8 75%,#dcf3df 100%) fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(155deg,#4c9c66 0%,#cb6876 25%,#d67fb2 50%,#9677bc 75%,#548ac5 100%);opacity:.30;-webkit-mask:radial-gradient(circle at center,#000 1px,transparent 1.6px) 0 0/19px 19px;mask:radial-gradient(circle at center,#000 1px,transparent 1.6px) 0 0/19px 19px}
+.pet-decor{animation:accent-sway 2.8s ease-in-out infinite;transform-origin:50% 55%}
+.pet-choice:nth-child(2) .pet-decor{animation-delay:-.55s}
+.pet-choice:nth-child(3) .pet-decor{animation-delay:-1.1s}
+.pet-choice:nth-child(4) .pet-decor{animation-delay:-1.65s}
+.pet-choice:nth-child(5) .pet-decor{top:6%;animation-delay:-2.2s}
+@keyframes accent-sway{0%,100%{transform:translateX(-2.5px) rotate(-7deg)}50%{transform:translateX(2.5px) rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.pet-choice .pet-decor{animation:none}}
 </style>
 </head>
 <body>

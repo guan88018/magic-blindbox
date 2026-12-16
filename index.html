@@ -289,7 +289,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pet-choice:nth-child(5) .pet-decor{top:6%;animation-delay:-2.2s}
 @keyframes accent-sway{0%,100%{transform:translateX(-2.5px) rotate(-7deg)}50%{transform:translateX(2.5px) rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){.pet-choice .pet-decor{animation:none}}
-</style>
+.spell-row{display:flex;align-items:baseline;gap:8px;justify-content:space-between}.spell-row>span{overflow-wrap:anywhere;min-width:0}.spell-delete{flex:none;min-height:32px;padding:3px 8px;border:1px solid #e4a5c0;border-radius:9px;background:#fff1f7;color:#852b58;font:inherit;font-size:.78rem;cursor:pointer}.spell-delete:focus-visible{outline:2px solid #9250ad;outline-offset:2px}</style>
 </head>
 <body>
 <div class="sticker-sky" aria-hidden="true"><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 36 8 21C-1 9 15 1 24 13c9-12 25-4 16 8Z" fill="#f5a5cd" stroke="#a65387" stroke-width="2"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="m29 4 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffe08a" stroke="#a96d31" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 19C7 3 3 8 4 22s12 7 20 1c8 6 19 13 20-1S41 3 24 19Z" fill="#f7b0df" stroke="#a14c90" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#ffdc91" stroke="#a14c90" stroke-width="2"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="m29 4 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffe08a" stroke="#a96d31" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 36 8 21C-1 9 15 1 24 13c9-12 25-4 16 8Z" fill="#f5a5cd" stroke="#a65387" stroke-width="2"/></svg><svg class="sticker-art" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M24 19C7 3 3 8 4 22s12 7 20 1c8 6 19 13 20-1S41 3 24 19Z" fill="#f7b0df" stroke="#a14c90" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="#ffdc91" stroke="#a14c90" stroke-width="2"/></svg></div>
@@ -412,17 +412,39 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     selection.replaceChildren(new Option('請選擇任務…', ''), ...items.map((task, i) => new Option(task, String(i))));
     const list = el('items');
     const opened = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.name));
-    const displayGroups = groups.map(([name, ...tasks]) => [name, ...tasks,
-      ...categorized.filter(entry => entry.category === name).map(entry => entry.task)]);
-    if (custom.length) displayGroups.push(['✨ 我新增的咒語', ...custom]);
+    const displayGroups = groups.map(([name, ...tasks]) => [name,
+      ...tasks.map(task => ({task})),
+      ...categorized.flatMap((entry, index) => entry.category === name ? [{task:entry.task, list:categorized,index,key:CATEGORIZED}] : [])]);
+    if (custom.length) displayGroups.push(['✨ 我新增的咒語', ...custom.map((task,index) => ({task,list:custom,index,key:CUSTOM}))]);
     list.replaceChildren(...displayGroups.map(([name, ...tasks]) => {
       const section = document.createElement('details');
       section.className = 'spell-group'; section.dataset.name = name; section.open = opened.has(name);
       const heading = document.createElement('summary');
       heading.textContent = name + ' · ' + tasks.length + ' 題';
       const rows = document.createElement('ol');
-      for (const task of tasks) {
-        const row = document.createElement('li'); row.textContent = task; rows.append(row);
+      for (const entry of tasks) {
+        const row = document.createElement('li');
+        if (!entry.list) row.textContent = entry.task;
+        else {
+          const wrap = document.createElement('div'); wrap.className = 'spell-row';
+          const label = document.createElement('span'); label.textContent = entry.task;
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'spell-delete'; del.textContent = '刪除';
+          del.setAttribute('aria-label', '刪除自訂咒語：' + entry.task);
+          del.addEventListener('click', () => {
+            if (!window.confirm('確定刪除這個自訂咒語？\n' + entry.task)) return;
+            const next = entry.list.filter((_, i) => i !== entry.index);
+            if (!write(entry.key, JSON.stringify(next))) {
+              el('libraryNote').textContent = '這次沒有刪除成功，請再試一次。'; return;
+            }
+            entry.list.splice(entry.index, 1);
+            items.splice(0, items.length, ...defaults, ...custom, ...categorized.map(e => e.task));
+            el('libraryNote').textContent = '已刪除自訂咒語。';
+            renderList(); render();
+            ([...list.querySelectorAll('details')].find(d => d.dataset.name === name)?.querySelector('summary') || el('libraryToggle')).focus();
+          });
+          wrap.append(label, del); row.append(wrap);
+        }
+        rows.append(row);
       }
       section.append(heading, rows); return section;
     }));

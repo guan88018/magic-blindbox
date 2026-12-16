@@ -252,7 +252,7 @@ background:radial-gradient(ellipse at 50% 0,#fff8d8,transparent 75%),linear-grad
 .pet-decor{position:absolute;top:0;right:-3px;width:clamp(23px,7vw,32px);pointer-events:none;line-height:1;filter:drop-shadow(0 1px 1px #fff)}
 .pet-decor svg{width:100%;display:block}
 .pet-choice:nth-child(1) .pet-decor,.pet-choice:nth-child(4) .pet-decor{left:-3px;right:auto;top:1px}
-.pet-choice:nth-child(5) .pet-decor{width:auto;right:-9px;top:8px}
+.pet-choice:nth-child(5) .pet-decor{width:auto;right:-5%;top:-6%}
 .pet-code{display:inline-block;transform:rotate(12deg);color:#257748;background:#edffdb;border:1px solid #a0d9a7;border-radius:5px;padding:3px 4px;font:bold clamp(10px,3vw,13px)/1 monospace;letter-spacing:.02em}
 
 .pet-choice,.pet-walker{border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}
@@ -273,10 +273,10 @@ header .pet-help{font-size:.78rem;line-height:1.4;margin:5px auto 0;color:#75467
 @keyframes pet-love{from{transform:translate(-50%,2px) scale(.55);opacity:1}to{transform:translate(var(--pet-drift),-42px) scale(1.24);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pet-walker img,.pet-walker[data-ready] img,.pet-walker[data-petted] img,.pet-love{animation:none}.pet-love{transform:translateX(var(--pet-drift))}}
 
-.pet-choice:nth-child(1) .pet-decor{left:auto;right:2%;top:auto;bottom:2%}
-.pet-choice:nth-child(2) .pet-decor{left:3%;right:auto;top:-4%}
-.pet-choice:nth-child(3) .pet-decor{left:1%;right:auto;top:-3%}
-.pet-choice:nth-child(4) .pet-decor{left:1%;right:auto;top:auto;bottom:0}
+.pet-choice:nth-child(1) .pet-decor{left:auto;right:3%;top:-11%;bottom:auto}
+.pet-choice:nth-child(2) .pet-decor{left:auto;right:12%;top:13%}
+.pet-choice:nth-child(3) .pet-decor{left:-3%;right:auto;top:-3%}
+.pet-choice:nth-child(4) .pet-decor{left:auto;right:2%;top:auto;bottom:1%}
 .panel-decals:after,.library-decals:after{content:"✧";position:absolute;right:1%;bottom:14%;color:#bc89c1;font-size:17px;text-shadow:0 1px 0 #fff}
 .library-decals:after{bottom:auto;top:16%;right:2%;color:#ad95ce}
 </style>

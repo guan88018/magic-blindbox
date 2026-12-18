@@ -917,7 +917,7 @@ header .pet-quick-row .pet-quick-icon{width:17px;height:17px;object-fit:contain;
  const isWolf=()=>animal==='wolf';
  const isSquirrel=()=>animal==='squirrel';
  const isAlpaca=()=>animal==='alpaca';
- const helpText=()=> '按住舞台，餅乾會跟著手指！';
+ const helpText=()=> '按住舞台出現餅乾，放手就能餵！';
  const another=()=>({dolphin:'海豚',alpaca:'羊駝',squirrel:'松鼠',wolf:'小狼',cat:'貓貓'}[animal]+'還想再吃一塊！');
  const pause=ms=>new Promise(r=>setTimeout(r,ms));
  const putCookie=(x,y)=>dc.setAttribute('transform','translate('+x+' '+y+')');
@@ -925,7 +925,6 @@ header .pet-quick-row .pet-quick-icon{width:17px;height:17px;object-fit:contain;
  function park(){dolphin.removeAttribute("data-wolf-heart");epoch++;finger=null;cancelAnimationFrame(heartFrame);jump.setAttribute('transform','translate(160 151)');dp.removeAttribute('transform');dp.setAttribute('href',restingArt);dolphin.dataset.phase='ready';dc.style.opacity='0';dc.tabIndex=-1;putCookie(61,150);bites(0);}
  function dolphinMode(src,id){animal=id;restingArt=src.querySelector('img').src;dolphin.dataset.animal=id;dolphin.setAttribute('aria-label',(isCat()?'貓貓':isWolf()?'小狼':isSquirrel()?'松鼠':isAlpaca()?'羊駝':'海豚')+'餵食舞台，按 Enter 餵食');park();stage.hidden=true;dolphin.removeAttribute('hidden');say.textContent=helpText();}
  const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(dolphin.getScreenCTM().inverse());
- const near=p=>isCat()?Math.hypot(p.x-139,p.y-136)<38:isWolf()?Math.hypot(p.x-207,p.y-133)<39:isSquirrel()?Math.hypot(p.x-128,p.y-151)<40:isAlpaca()?Math.hypot(p.x-139,p.y-118)<32:Math.hypot(p.x-194,p.y-138)<39;
  dolphin.onpointerdown=e=>{
   if(dolphin.dataset.phase!=='ready'||e.button!==0||!e.isPrimary)return;
   e.preventDefault();finger=e.pointerId;dolphin.setPointerCapture(finger);dc.style.opacity='1';dolphin.dataset.phase='drag';const p=point(e);putCookie(p.x,p.y);
@@ -933,7 +932,7 @@ header .pet-quick-row .pet-quick-icon{width:17px;height:17px;object-fit:contain;
  dolphin.onpointermove=e=>{if(e.pointerId===finger){const p=point(e);putCookie(p.x,p.y);}};
  dolphin.onpointerup=e=>{
   if(e.pointerId!==finger)return;
-  finger=null;if(near(point(e)))feed();else{park();say.textContent=helpText();}
+  finger=null;feed();
  };
  dolphin.onpointercancel=dolphin.onlostpointercapture=e=>{if(e.pointerId===finger){park();say.textContent=helpText();}};
  dolphin.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&dolphin.dataset.phase==='ready'){e.preventDefault();feed();}};
